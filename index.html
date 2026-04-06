@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FuckBaidu.VIP - 期待你的回归</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
+            background: #fff;
+            min-height: 100vh;
+            color: #202124;
+            font-size: 14px;
+        }
+
+        /* 主页样式 */
+        .home-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .home-logo {
+            font-size: 90px;
+            font-weight: 500;
+            margin-bottom: 25px;
+            letter-spacing: -3px;
+            font-family: 'Product Sans', Arial, sans-serif;
+        }
+
+        .g-blue { color: #4285F4; }
+        .g-red { color: #EA4335; }
+        .g-yellow { color: #FBBC05; }
+        .g-green { color: #34A853; }
+
+        .home-search-wrapper {
+            position: relative;
+            width: 584px;
+            max-width: 90vw;
+            margin-bottom: 30px;
+        }
+
+        .home-search-box {
+            width: 100%;
+            padding: 14px 50px 14px 45px;
+            border: 1px solid #dfe1e5;
+            border-radius: 24px;
+            font-size: 16px;
+            outline: none;
+            box-shadow: none;
+            transition: all 0.3s;
+        }
+
+        .home-search-box:hover {
+            box-shadow: 0 1px 6px rgba(32,33,36,.1);
+        }
+
+        .home-search-box:focus {
+            box-shadow: 0 1px 6px rgba(32,33,36,.28);
+        }
+
+        .search-icon-left {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9aa0a6;
+            font-size: 20px;
+        }
+
+        .mic-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #4285F4;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .home-buttons {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            background: #f8f9fa;
+            border: 1px solid #f8f9fa;
+            border-radius: 4px;
+            color: #3c4043;
+            font-size: 14px;
+            padding: 10px 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 0 4px;
+        }
+
+        .btn:hover {
+            box-shadow: 0 1px 1px rgba(0,0,0,.1);
+            border: 1px solid #dadce0;
+            background: #f8f9fa;
+        }
+
+        /* 恶搞标语 */
+        .slogan {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            max-width: 600px;
+            text-align: center;
+            transform: rotate(-1deg);
+            animation: fadeInUp 1s ease-out;
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px) rotate(-1deg); }
+            to { opacity: 1; transform: translateY(0) rotate(-1deg); }
+        }
+
+        .slogan:hover {
+            transform: rotate(0deg) scale(1.02);
+            transition: all 0.3s;
+        }
+
+        .slogan-text {
+            font-size: 26px;
+            color: #202124;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .slogan-sub {
+            font-size: 16px;
+            color: #5f6368;
+            margin-top: 12px;
+            font-style: italic;
+        }
+
+        .highlight {
+            color: #EA4335;
+            font-weight: bold;
+            text-decoration: underline;
+            text-decoration-style: wavy;
+            text-decoration-color: #FBBC05;
+        }
+
+        /* 搜索结果页头部 - Google风格 */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #fff;
+            border-bottom: 1px solid #ebebeb;
+            padding: 8px 20px 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding-bottom: 8px;
+        }
+
+        .header-logo {
+            font-size: 24px;
+            font-weight: 500;
+            letter-spacing: -2px;
+            cursor: pointer;
+            padding: 4px 0;
+            margin-right: 30px;
+        }
+
+        .header-search-box {
+            flex: 1;
+            max-width: 692px;
+            position: relative;
+        }
+
+        .search-input-wrapper {
+            display: flex;
+            align-items: center;
+            border: 1px solid #dfe1e5;
+            border-radius: 24px;
+            padding: 8px 15px;
+            box-shadow: none;
+            transition: all 0.2s;
+        }
+
+        .search-input-wrapper:hover,
+        .search-input-wrapper:focus-within {
+            box-shadow: 0 1px 6px rgba(32,33,36,.28);
+        }
+
+        .search-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            color: #202124;
+            padding: 0 10px;
+        }
+
+        .search-icons {
+            display: flex;
+            gap: 13px;
+            align-items: center;
+            color: #4285F4;
+        }
+
+        .icon-btn {
+            cursor: pointer;
+            font-size: 18px;
+            padding: 0 4px;
+        }
+
+        .clear-btn {
+            color: #70757a;
+            font-size: 20px;
+            cursor: pointer;
+            display: none;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-left: auto;
+        }
+
+        .apps-icon {
+            color: #5f6368;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+        }
+
+        .apps-icon:hover {
+            background: #f0f0f0;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            background: #4285F4;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        /* 导航标签 - Google风格扁平化 */
+        .nav-tabs {
+            display: flex;
+            gap: 0;
+            margin-left: 135px;
+            border-bottom: 1px solid #ebebeb;
+        }
+
+        .nav-tab {
+            padding: 12px 16px;
+            color: #5f6368;
+            font-size: 14px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .nav-tab:hover {
+            color: #1a73e8;
+        }
+
+        .nav-tab.active {
+            color: #1a73e8;
+            border-bottom-color: #1a73e8;
+            font-weight: 500;
+        }
+
+        .nav-tab svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        /* 工具栏 */
+        .tools-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #ebebeb;
+            margin-bottom: 15px;
+        }
+
+        .tools-left {
+            color: #70757a;
+            font-size: 14px;
+        }
+
+        .tools-right {
+            display: flex;
+            gap: 15px;
+        }
+
+        .tool-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border: 1px solid #dadce0;
+            border-radius: 18px;
+            color: #5f6368;
+            font-size: 14px;
+            cursor: pointer;
+            background: #fff;
+        }
+
+        .tool-btn:hover {
+            background: #f8f9fa;
+            box-shadow: 0 1px 1px rgba(0,0,0,.1);
+        }
+
+        /* 搜索结果容器 */
+        .results-container {
+            display: none;
+            padding: 140px 20px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            gap: 40px;
+        }
+
+        .main-results {
+            flex: 1;
+            max-width: 652px;
+        }
+
+        /* 图片搜索网格 */
+        .images-grid {
+            display: none;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            padding: 140px 20px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .image-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 1;
+            background: #f1f3f4;
+            transition: transform 0.2s;
+        }
+
+        .image-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .image-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: white;
+            padding: 20px 12px 12px;
+            font-size: 12px;
+        }
+
+        /* 搜索结果项 */
+        .result-item {
+            margin-bottom: 30px;
+            padding: 0 8px;
+        }
+
+        .result-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .site-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .site-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .site-name {
+            color: #202124;
+            font-size: 14px;
+            line-height: 1.3;
+        }
+
+        .site-url {
+            color: #5f6368;
+            font-size: 12px;
+            line-height: 1.3;
+        }
+
+        .result-title {
+            color: #1a0dab;
+            font-size: 20px;
+            line-height: 1.3;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            cursor: pointer;
+            font-weight: 400;
+        }
+
+        .result-title:hover {
+            text-decoration: underline;
+        }
+
+        .result-title:visited {
+            color: #660099;
+        }
+
+        .result-desc {
+            color: #4d5156;
+            font-size: 14px;
+            line-height: 1.58;
+        }
+
+        .result-highlight {
+            font-weight: bold;
+            color: #000;
+        }
+
+        /* 快速答案卡片 */
+        .featured-snippet {
+            border: 1px solid #dfe1e5;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 1px 6px rgba(32,33,36,.1);
+        }
+
+        .snippet-title {
+            color: #202124;
+            font-size: 18px;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .snippet-content {
+            color: #4d5156;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .snippet-source {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #ebebeb;
+            color: #70757a;
+            font-size: 12px;
+        }
+
+        /* 知识面板（右侧） */
+        .knowledge-panel {
+            width: 372px;
+            border: 1px solid #dfe1e5;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 1px 6px rgba(32,33,36,.1);
+            height: fit-content;
+            position: sticky;
+            top: 160px;
+        }
+
+        .panel-title {
+            font-size: 24px;
+            color: #202124;
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+
+        .panel-subtitle {
+            color: #70757a;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .panel-image {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #4285F4 0%, #34A853 100%);
+            border-radius: 8px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+        }
+
+        .panel-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #ebebeb;
+        }
+
+        .panel-section-title {
+            color: #202124;
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .panel-text {
+            color: #4d5156;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .panel-link {
+            color: #1a73e8;
+            text-decoration: none;
+            font-size: 14px;
+            display: block;
+            margin-top: 8px;
+        }
+
+        .panel-link:hover {
+            text-decoration: underline;
+        }
+
+        /* 分页 */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin: 40px 0;
+            padding: 20px;
+        }
+
+        .page-arrow {
+            color: #4285F4;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0 10px;
+        }
+
+        .page-num {
+            color: #4285F4;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 5px 10px;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .page-num.active {
+            color: #202124;
+            font-weight: bold;
+        }
+
+        .page-num:hover:not(.active) {
+            text-decoration: underline;
+        }
+
+        .google-logo-text {
+            font-size: 28px;
+            letter-spacing: -2px;
+            margin: 0 20px;
+        }
+
+        /* 相关搜索 */
+        .related-searches {
+            margin: 30px 0;
+            padding: 20px 0;
+            border-top: 1px solid #ebebeb;
+        }
+
+        .related-title {
+            color: #202124;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .related-item {
+            background: #f1f3f4;
+            padding: 12px 16px;
+            border-radius: 24px;
+            color: #3c4043;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .related-item:hover {
+            background: #e8eaed;
+        }
+
+        /* 页脚 */
+        .footer {
+            background: #f2f2f2;
+            border-top: 1px solid #dadce0;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            color: #70757a;
+            font-size: 14px;
+        }
+
+        .footer-location {
+            border-bottom: 1px solid #dadce0;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .footer-link {
+            color: #70757a;
+            text-decoration: none;
+        }
+
+        .footer-link:hover {
+            color: #3c4043;
+        }
+
+        /* 隐藏 */
+        .hidden {
+            display: none !important;
+        }
+
+        .visible {
+            display: flex !important;
+        }
+
+        .visible-grid {
+            display: grid !important;
+        }
+
+        /* 加载动画 */
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: #70757a;
+        }
+
+        .loading-dots::after {
+            content: '';
+            animation: dots 1.5s steps(5, end) infinite;
+        }
+
+        @keyframes dots {
+            0%, 20% { content: ''; }
+            40% { content: '.'; }
+            60% { content: '..'; }
+            80%, 100% { content: '...'; }
+        }
+
+        /* 装饰 */
+        .floating-emoji {
+            position: fixed;
+            font-size: 30px;
+            opacity: 0.15;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .emoji-1 { top: 20%; left: 5%; animation-delay: 0s; }
+        .emoji-2 { top: 60%; right: 5%; animation-delay: 2s; }
+        .emoji-3 { bottom: 20%; left: 10%; animation-delay: 4s; }
+
+        /* 搜索建议下拉 */
+        .suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #fff;
+            border-radius: 0 0 24px 24px;
+            box-shadow: 0 4px 6px rgba(32,33,36,.28);
+            margin-top: 5px;
+            display: none;
+            overflow: hidden;
+            z-index: 1000;
+        }
+
+        .suggestion-item {
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            color: #202124;
+        }
+
+        .suggestion-item:hover {
+            background: #f1f3f4;
+        }
+
+        .suggestion-icon {
+            color: #9aa0a6;
+            font-size: 16px;
+        }
+
+        .suggestion-text {
+            flex: 1;
+        }
+
+        .suggestion-search {
+            color: #1a73e8;
+        }
+    </style>
+</head>
+<body>
+    <!-- 主页 -->
+    <div id="homePage" class="home-container">
+        <div class="floating-emoji emoji-1">🖕</div>
+        <div class="floating-emoji emoji-2">🔍</div>
+        <div class="floating-emoji emoji-3">🚀</div>
+
+        <div class="home-logo">
+            <span class="g-blue">G</span><span class="g-red">o</span><span class="g-yellow">o</span><span class="g-blue">g</span><span class="g-green">l</span><span class="g-red">e</span>
+        </div>
+
+        <div class="home-search-wrapper">
+            <span class="search-icon-left">🔍</span>
+            <input type="text" id="homeSearch" class="home-search-box" placeholder="在 Google 上搜索，或者输入一个网址" autocomplete="off">
+            <span class="mic-icon">🎤</span>
+            
+            <div class="suggestions" id="homeSuggestions">
+                <div class="suggestion-item" onclick="quickSearch('github')">
+                    <span class="suggestion-icon">🔍</span>
+                    <span class="suggestion-text"><strong>github</strong> - GitHub</span>
+                </div>
+                <div class="suggestion-item" onclick="quickSearch('vpn')">
+                    <span class="suggestion-icon">🔍</span>
+                    <span class="suggestion-text"><strong>vpn</strong> - 虚拟专用网络</span>
+                </div>
+                <div class="suggestion-item" onclick="quickSearch('stackoverflow')">
+                    <span class="suggestion-icon">🔍</span>
+                    <span class="suggestion-text"><strong>stackoverflow</strong> - 开发者社区</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="home-buttons">
+            <button class="btn" onclick="performSearch()">Google 搜索</button>
+            <button class="btn" onclick="luckySearch()">手气不错</button>
+        </div>
+
+        <div class="slogan">
+            <div class="slogan-text">
+                期待你 <span class="highlight">(Google)</span> 的回归
+            </div>
+            <div class="slogan-sub">
+                —— From Baidu Hater 🖕
+            </div>
+        </div>
+    </div>
+
+    <!-- 搜索结果页 -->
+    <div id="resultsPage" class="hidden">
+        <!-- 顶部导航 -->
+        <div class="header">
+            <div class="header-top">
+                <div class="header-logo" onclick="goHome()">
+                    <span class="g-blue">G</span><span class="g-red">o</span><span class="g-yellow">o</span><span class="g-blue">g</span><span class="g-green">l</span><span class="g-red">e</span>
+                </div>
+                
+                <div class="header-search-box">
+                    <div class="search-input-wrapper">
+                        <input type="text" id="headerSearch" class="search-input">
+                        <div class="search-icons">
+                            <span class="clear-btn" id="clearBtn" onclick="clearSearch()">×</span>
+                            <span class="icon-btn">🎤</span>
+                            <span class="icon-btn" onclick="performSearch()">🔍</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <span class="apps-icon">⋮⋮⋮</span>
+                    <div class="user-avatar">H</div>
+                </div>
+            </div>
+
+            <!-- Google风格导航栏 -->
+            <div class="nav-tabs">
+                <div class="nav-tab active" onclick="switchTab('all')" data-tab="all">
+                    <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                    全部
+                </div>
+                <div class="nav-tab" onclick="switchTab('images')" data-tab="images">
+                    <svg viewBox="0 0 24 24"><path d="M14 13l4 5H6l4-4 2 2 2-2zm-2-9c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0-2C9.79 2 8 3.79 8 6s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm-6 16h12v2H6v-2z"/></svg>
+                    图片
+                </div>
+                <div class="nav-tab" onclick="switchTab('videos')" data-tab="videos">
+                    <svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+                    视频
+                </div>
+                <div class="nav-tab" onclick="switchTab('news')" data-tab="news">
+                    <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9h-4v4h-2v-4H9V9h4V5h2v4h4v2z"/></svg>
+                    新闻
+                </div>
+                <div class="nav-tab" onclick="switchTab('maps')" data-tab="maps">
+                    <svg viewBox="0 0 24 24"><path d="M20.5 3l-6 1.5-6-1.5-5.5 1.4v15.1l5.5-1.4 6 1.5 6-1.5 5.5 1.4V4.4l-5.5-1.4zm-6 14.5l-6-1.5V5l6 1.5v11z"/></svg>
+                    地图
+                </div>
+                <div class="nav-tab" onclick="switchTab('more')" data-tab="more">
+                    <svg viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+                    更多
+                </div>
+            </div>
+        </div>
+
+        <!-- 全部搜索结果 -->
+        <div id="allResults" class="results-container visible">
+            <div class="main-results">
+                <!-- 工具栏 -->
+                <div class="tools-bar">
+                    <div class="tools-left" id="searchStats">找到约 1,234,567 条结果（0.32 秒）</div>
+                    <div class="tools-right">
+                        <button class="tool-btn">
+                            <span>⚡</span> 工具
+                        </button>
+                        <button class="tool-btn">
+                            <span>🌐</span> 简体中文
+                        </button>
+                        <button class="tool-btn">
+                            <span>🔒</span> 安全搜索
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 快速答案 -->
+                <div class="featured-snippet" id="featuredSnippet">
+                    <div class="snippet-title" id="snippetTitle">什么是 Google？</div>
+                    <div class="snippet-content" id="snippetContent">
+                        Google 是全球最大的搜索引擎公司，由拉里·佩奇和谢尔盖·布林于 1998 年创立。Google 提供互联网搜索、云计算、广告技术等多种服务，是全球最受欢迎的搜索引擎。
+                    </div>
+                    <div class="snippet-source">
+                        来源：维基百科 · <span class="highlight">Google</span> 搜索
+                    </div>
+                </div>
+
+                <!-- 搜索结果列表 -->
+                <div id="resultsList"></div>
+
+                <!-- 相关搜索 -->
+                <div class="related-searches">
+                    <div class="related-title">相关搜索</div>
+                    <div class="related-grid" id="relatedGrid">
+                        <div class="related-item" onclick="quickSearch('google chrome')">
+                            <span>🔍</span> google chrome 下载
+                        </div>
+                        <div class="related-item" onclick="quickSearch('google play')">
+                            <span>🔍</span> google play 商店
+                        </div>
+                        <div class="related-item" onclick="quickSearch('google drive')">
+                            <span>🔍</span> google drive 云盘
+                        </div>
+                        <div class="related-item" onclick="quickSearch('google翻译')">
+                            <span>🔍</span> google翻译 在线
+                        </div>
+                        <div class="related-item" onclick="quickSearch('谷歌地图')">
+                            <span>🔍</span> 谷歌地图 高清
+                        </div>
+                        <div class="related-item" onclick="quickSearch('gmail')">
+                            <span>🔍</span> gmail 邮箱登录
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 分页 -->
+                <div class="pagination">
+                    <span class="page-arrow"><</span>
+                    <span class="page-num active">1</span>
+                    <span class="page-num">2</span>
+                    <span class="page-num">3</span>
+                    <span class="page-num">4</span>
+                    <span class="page-num">5</span>
+                    <span class="page-num">6</span>
+                    <span class="page-num">7</span>
+                    <span class="page-num">8</span>
+                    <span class="page-num">9</span>
+                    <span class="page-num">10</span>
+                    <span class="page-arrow">></span>
+                </div>
+            </div>
+
+            <!-- 知识面板 -->
+            <div class="knowledge-panel" id="knowledgePanel">
+                <div class="panel-title" id="panelTitle">Google</div>
+                <div class="panel-subtitle" id="panelSubtitle">科技公司</div>
+                <div class="panel-image" id="panelImage">G</div>
+                
+                <div class="panel-section">
+                    <div class="panel-text" id="panelDesc">
+                        Google LLC 是一家美国的跨国科技公司，专注于互联网相关服务和产品，包括在线广告技术、搜索引擎、云计算、软件和硬件。
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <div class="panel-section-title">成立时间</div>
+                    <div class="panel-text">1998年9月4日，美国加利福尼亚州门洛帕克</div>
+                </div>
+
+                <div class="panel-section">
+                    <div class="panel-section-title">创始人</div>
+                    <div class="panel-text">拉里·佩奇、谢尔盖·布林</div>
+                </div>
+
+                <div class="panel-section">
+                    <div class="panel-section-title">总部</div>
+                    <div class="panel-text">美国加利福尼亚州山景城 Googleplex</div>
+                </div>
+
+                <div class="panel-section">
+                    <div class="panel-section-title">母公司</div>
+                    <div class="panel-text">Alphabet Inc.</div>
+                </div>
+
+                <div class="panel-section">
+                    <a href="#" class="panel-link">访问官网 →</a>
+                    <a href="#" class="panel-link">维基百科 →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 图片搜索结果 -->
+        <div id="imagesResults" class="images-grid hidden">
+            <!-- 图片将通过JS动态生成 -->
+        </div>
+
+        <!-- 页脚 -->
+        <div class="footer">
+            <div class="footer-content">
+                <div class="footer-location">
+                    <span id="footerLocation">中国 · 未知位置 - 根据您的所在地区 - 更新位置</span>
+                </div>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">帮助</a>
+                    <a href="#" class="footer-link">发送反馈</a>
+                    <a href="#" class="footer-link">隐私权</a>
+                    <a href="#" class="footer-link">条款</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 搜索数据模拟
+        const searchDatabase = {
+            'google': {
+                snippet: {
+                    title: '什么是 Google？',
+                    content: 'Google 是全球最大的搜索引擎公司，由拉里·佩奇和谢尔盖·布林于 1998 年创立。Google 提供互联网搜索、云计算、广告技术等多种服务，是全球最受欢迎的搜索引擎。'
+                },
+                panel: {
+                    title: 'Google',
+                    subtitle: '科技公司',
+                    desc: 'Google LLC 是一家美国的跨国科技公司，专注于互联网相关服务和产品，包括在线广告技术、搜索引擎、云计算、软件和硬件。',
+                    image: 'G'
+                },
+                results: [
+                    {
+                        icon: 'G',
+                        iconColor: '#4285F4',
+                        name: 'Google',
+                        url: 'https://www.google.com',
+                        title: 'Google',
+                        desc: 'Google 搜索服务。全球最大的搜索引擎，提供网页、图片、视频、地图等多种搜索服务。'
+                    },
+                    {
+                        icon: 'W',
+                        iconColor: '#000',
+                        name: '维基百科',
+                        url: 'https://zh.wikipedia.org/wiki/Google',
+                        title: 'Google - 维基百科，自由的百科全书',
+                        desc: 'Google Inc. 是一家美国的跨国科技企业，业务范围涵盖互联网搜索、云计算、广告技术等。'
+                    },
+                    {
+                        icon: 'B',
+                        iconColor: '#2932e1',
+                        name: '百度',
+                        url: 'https://www.baidu.com',
+                        title: '百度一下，你就知道',
+                        desc: '全球最大中文搜索引擎、致力于让网民更便捷地获取信息，找到所求。百度——更懂中文，但不懂你的心。'
+                    },
+                    {
+                        icon: 'B',
+                        iconColor: '#008373',
+                        name: 'Bing',
+                        url: 'https://www.bing.com',
+                        title: 'Bing - 微软搜索引擎',
+                        desc: '微软推出的搜索引擎，提供网页、图片、视频、地图等搜索服务。Bing 的国际版搜索结果质量较高。'
+                    },
+                    {
+                        icon: 'D',
+                        iconColor: '#1a73e8',
+                        name: 'DuckDuckGo',
+                        url: 'https://duckduckgo.com',
+                        title: 'DuckDuckGo — 隐私保护，简洁快速',
+                        desc: '一个不追踪用户的搜索引擎，保护您的隐私安全，提供公正的搜索结果。'
+                    }
+                ],
+                related: ['google chrome', 'google play', 'google drive', '谷歌地图', 'gmail', 'youtube'],
+                images: [
+                    { url: 'https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png', title: 'Google Logo', source: 'Google.com' },
+                    { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Googleplex_HQ_%28cropped%29.jpg/1200px-Googleplex_HQ_%28cropped%29.jpg', title: 'Googleplex 总部', source: 'Wikipedia' },
+                    { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Google_%22G%22_Logo.svg/1200px-Google_%22G%22_Logo.svg.png', title: 'Google G Logo', source: 'Wikipedia' },
+                    { url: 'https://www.google.com/images/branding/product/2x/photos_64dp.png', title: 'Google Photos', source: 'Google' },
+                    { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Google_2015_logo.svg/1200px-Google_2015_logo.svg.png', title: 'Google 2015 Logo', source: 'Wikipedia' },
+                    { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Google_Cloud_logo.svg/1200px-Google_Cloud_logo.svg.png', title: 'Google Cloud', source: 'Wikipedia' },
+                    { url: 'https://www.google.com/images/branding/product/2x/maps_64dp.png', title: 'Google Maps', source: 'Google' },
+                    { url: 'https://www.google.com/images/branding/product/2x/gmail_64dp.png', title: 'Gmail', source: 'Google' }
+                ]
+            },
+            'github': {
+                snippet: {
+                    title: 'GitHub 是什么？',
+                    content: 'GitHub 是一个面向开源及私有软件项目的托管平台，因为只支持 Git 作为唯一的版本库格式进行托管，故名 GitHub。'
+                },
+                panel: {
+                    title: 'GitHub',
+                    subtitle: '代码托管平台',
+                    desc: 'GitHub 是全球最大的代码托管平台，拥有超过 1 亿开发者和 3.3 亿仓库。',
+                    image: 'GH'
+                },
+                results: [
+                    {
+                        icon: 'GH',
+                        iconColor: '#333',
+                        name: 'GitHub',
+                        url: 'https://github.com',
+                        title: 'GitHub: Let\'s build from here · GitHub',
+                        desc: 'GitHub 是全球最大的代码托管平台，拥有超过 1 亿开发者。'
+                    },
+                    {
+                        icon: 'GT',
+                        iconColor: '#24292e',
+                        name: 'GitHub Trending',
+                        url: 'https://github.com/trending',
+                        title: 'GitHub Trending - 今日热门项目',
+                        desc: '查看 GitHub 上今日最受欢迎的仓库和开发者。'
+                    }
+                ],
+                related: ['github desktop', 'github pages', 'git教程', 'gitlab', '码云 gitee'],
+                images: [
+                    { url: 'https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png', title: 'GitHub Logo', source: 'GitHub' },
+                    { url: 'https://github.githubassets.com/images/modules/logos_page/GitHub-Logo.png', title: 'GitHub Full Logo', source: 'GitHub' },
+                    { url: 'https://github.githubassets.com/images/modules/site/social-cards/github-social.png', title: 'GitHub Social', source: 'GitHub' }
+                ]
+            },
+            'vpn': {
+                snippet: {
+                    title: 'VPN（虚拟专用网络）',
+                    content: 'VPN（Virtual Private Network）是一种常用于连接中、大型企业或团体间私人网络的通讯方法，通过加密通道传输数据。'
+                },
+                panel: {
+                    title: 'VPN',
+                    subtitle: '网络技术',
+                    desc: '虚拟专用网络，用于在公共网络上建立专用网络，进行加密通讯。',
+                    image: 'VPN'
+                },
+                results: [
+                    {
+                        icon: 'W',
+                        iconColor: '#000',
+                        name: '维基百科',
+                        url: 'https://zh.wikipedia.org/wiki/VPN',
+                        title: '虚拟专用网 - 维基百科',
+                        desc: 'VPN（Virtual Private Network）是一种常用于连接中、大型企业或团体间私人网络的通讯方法。'
+                    },
+                    {
+                        icon: 'E',
+                        iconColor: '#e31b23',
+                        name: 'ExpressVPN',
+                        url: 'https://www.expressvpn.com',
+                        title: 'ExpressVPN - 高速、安全的VPN服务',
+                        desc: '全球领先的 VPN 服务提供商，提供高速、安全的网络连接。'
+                    }
+                ],
+                related: ['vpn推荐', '科学上网', 'shadowsocks', 'v2ray', 'clash'],
+                images: [
+                    { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/VPN.svg/1200px-VPN.svg.png', title: 'VPN Diagram', source: 'Wikipedia' },
+                    { url: 'https://www.expressvpn.com/frtr/assets/images/redesign-2023/expressvpn-logo-red.svg', title: 'ExpressVPN', source: 'ExpressVPN' }
+                ]
+            },
+            'baidu': {
+                snippet: {
+                    title: '为什么不应该使用百度？',
+                    content: '百度搜索结果中广告过多，且曾发生过魏则西事件等医疗广告丑闻。此外，百度网盘限速、百度贴吧广告泛滥等问题也饱受诟病。'
+                },
+                panel: {
+                    title: '百度公司',
+                    subtitle: '中国搜索引擎公司',
+                    desc: '百度（Baidu）是中国最大的搜索引擎公司，但也因广告问题和用户体验差而饱受争议。',
+                    image: 'du'
+                },
+                results: [
+                    {
+                        icon: 'B',
+                        iconColor: '#2932e1',
+                        name: '百度',
+                        url: 'https://www.baidu.com',
+                        title: '百度一下，你就知道',
+                        desc: '【警告】此搜索结果包含大量广告，请谨慎点击。建议使用 Google 获得更好的搜索体验。'
+                    },
+                    {
+                        icon: 'Z',
+                        iconColor: '#ea4335',
+                        name: '知乎',
+                        url: 'https://www.zhihu.com',
+                        title: '为什么很多人不喜欢百度？ - 知乎',
+                        desc: '百度广告多、搜索结果质量差、用户体验不佳等问题导致用户流失。'
+                    }
+                ],
+                related: ['百度搜索技巧', '百度网盘限速', '百度替代品', '为什么不用百度'],
+                images: [
+                    { url: 'https://www.baidu.com/img/flexible/logo/pc/result.png', title: 'Baidu Logo', source: 'Baidu' }
+                ]
+            }
+        };
+
+        let currentQuery = '';
+        let currentTab = 'all';
+
+        // 主页搜索事件
+        const homeSearch = document.getElementById('homeSearch');
+        const homeSuggestions = document.getElementById('homeSuggestions');
+
+        homeSearch.addEventListener('focus', () => {
+            homeSuggestions.style.display = 'block';
+        });
+
+        homeSearch.addEventListener('blur', () => {
+            setTimeout(() => homeSuggestions.style.display = 'none', 200);
+        });
+
+        homeSearch.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                performSearch(this.value);
+            }
+        });
+
+        // 顶部搜索事件
+        const headerSearch = document.getElementById('headerSearch');
+        headerSearch.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                performSearch(this.value);
+            }
+        });
+
+        function quickSearch(query) {
+            performSearch(query);
+        }
+
+        function switchTab(tab) {
+            currentTab = tab;
+            
+            // 更新导航样式
+            document.querySelectorAll('.nav-tab').forEach(el => {
+                el.classList.remove('active');
+                if (el.dataset.tab === tab) {
+                    el.classList.add('active');
+                }
+            });
+
+            // 切换内容显示
+            if (tab === 'all') {
+                document.getElementById('allResults').classList.remove('hidden');
+                document.getElementById('allResults').classList.add('visible');
+                document.getElementById('imagesResults').classList.add('hidden');
+                document.getElementById('imagesResults').classList.remove('visible-grid');
+            } else if (tab === 'images') {
+                document.getElementById('allResults').classList.add('hidden');
+                document.getElementById('allResults').classList.remove('visible');
+                document.getElementById('imagesResults').classList.remove('hidden');
+                document.getElementById('imagesResults').classList.add('visible-grid');
+                loadImages();
+            } else {
+                // 其他标签暂时显示全部结果
+                document.getElementById('allResults').classList.remove('hidden');
+                document.getElementById('allResults').classList.add('visible');
+                document.getElementById('imagesResults').classList.add('hidden');
+                document.getElementById('imagesResults').classList.remove('visible-grid');
+            }
+        }
+
+        function loadImages() {
+            const data = searchDatabase[currentQuery.toLowerCase()] || searchDatabase['google'];
+            const images = data.images || [];
+            const container = document.getElementById('imagesResults');
+            
+            // 生成更多随机图片
+            const allImages = [...images];
+            const colors = ['#4285F4', '#EA4335', '#FBBC05', '#34A853', '#673AB7', '#FF5722'];
+            for (let i = 0; i < 16; i++) {
+                allImages.push({
+                    color: colors[i % colors.length],
+                    title: `${currentQuery} 图片 ${i + 1}`,
+                    source: 'Google Images'
+                });
+            }
+
+            container.innerHTML = allImages.map((img, index) => `
+                <div class="image-item" onclick="alert('查看图片: ${img.title}')" style="animation: fadeIn 0.3s ease-out ${index * 0.05}s both;">
+                    ${img.url ? 
+                        `<img src="${img.url}" alt="${img.title}" onerror="this.parentElement.style.background='${img.color || '#f1f3f4'}'; this.style.display='none'; this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;color:white;font-size:24px;font-weight:bold;\'>${img.title[0]}</div>' + this.parentElement.innerHTML;">` :
+                        `<div style="width:100%;height:100%;background:${img.color};display:flex;align-items:center;justify-content:center;color:white;font-size:24px;font-weight:bold;">${img.title[0]}</div>`
+                    }
+                    <div class="image-info">
+                        <div style="font-weight:500;margin-bottom:4px;">${img.title}</div>
+                        <div style="opacity:0.9;">${img.source}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function performSearch(query) {
+            if (!query) {
+                query = homeSearch.value || headerSearch.value;
+            }
+            
+            if (!query.trim()) return;
+
+            currentQuery = query;
+            
+            // 切换页面
+            document.getElementById('homePage').classList.add('hidden');
+            document.getElementById('resultsPage').classList.remove('hidden');
+            headerSearch.value = query;
+            document.getElementById('clearBtn').style.display = 'inline';
+
+            // 重置到全部标签
+            switchTab('all');
+
+            // 显示加载
+            document.getElementById('resultsList').innerHTML = '<div class="loading">正在搜索<span class="loading-dots"></span></div>';
+
+            // 模拟搜索延迟
+            setTimeout(() => {
+                displayResults(query);
+            }, 600);
+        }
+
+        function displayResults(query) {
+            const data = searchDatabase[query.toLowerCase()] || generateGenericResults(query);
+            
+            // 更新统计
+            const resultCount = Math.floor(Math.random() * 5000000) + 100000;
+            const time = (Math.random() * 0.3 + 0.2).toFixed(2);
+            document.getElementById('searchStats').textContent = `找到约 ${resultCount.toLocaleString()} 条结果（${time} 秒）`;
+
+            // 更新快速答案
+            document.getElementById('snippetTitle').textContent = data.snippet.title;
+            document.getElementById('snippetContent').innerHTML = highlightText(data.snippet.content, query);
+
+            // 更新知识面板
+            document.getElementById('panelTitle').textContent = data.panel.title;
+            document.getElementById('panelSubtitle').textContent = data.panel.subtitle;
+            document.getElementById('panelDesc').textContent = data.panel.desc;
+            document.getElementById('panelImage').textContent = data.panel.image;
+
+            // 更新结果列表
+            const resultsHtml = data.results.map(result => `
+                <div class="result-item">
+                    <div class="result-header">
+                        <div class="site-icon" style="background: ${result.iconColor}">${result.icon}</div>
+                        <div class="site-info">
+                            <div class="site-name">${result.name}</div>
+                            <div class="site-url">${result.url}</div>
+                        </div>
+                    </div>
+                    <a href="${result.url}" target="_blank" class="result-title">${highlightText(result.title, query)}</a>
+                    <div class="result-desc">${highlightText(result.desc, query)}</div>
+                </div>
+            `).join('');
+            
+            document.getElementById('resultsList').innerHTML = resultsHtml;
+
+            // 更新相关搜索
+            const relatedHtml = data.related.map(item => `
+                <div class="related-item" onclick="quickSearch('${item}')">
+                    <span>🔍</span> ${highlightText(item, query)}
+                </div>
+            `).join('');
+            document.getElementById('relatedGrid').innerHTML = relatedHtml;
+
+            // 特殊处理 baidu 搜索
+            if (query.toLowerCase().includes('baidu')) {
+                document.getElementById('resultsList').innerHTML += `
+                    <div class="result-item" style="background: #fff3cd; border-left: 4px solid #ffc107; border-radius: 8px; margin-top: 20px;">
+                        <div style="padding: 15px; color: #856404;">
+                            <strong>⚠️ 温馨提示：</strong> 检测到您正在搜索百度。我们强烈建议您尝试使用 Google 获得更安全、更准确的搜索结果，免受广告干扰。
+                        </div>
+                    </div>
+                `;
+            }
+
+            // 滚动到顶部
+            window.scrollTo(0, 0);
+        }
+
+        function generateGenericResults(query) {
+            return {
+                snippet: {
+                    title: `关于 "${query}" 的搜索结果`,
+                    content: `正在为您搜索 "${query}" 的相关信息。Google 提供全球最全面的搜索服务，帮助您快速找到所需信息。`
+                },
+                panel: {
+                    title: query,
+                    subtitle: '搜索结果',
+                    desc: `这是关于 ${query} 的搜索页面。Google 索引了全球数十亿网页，为您提供最相关的搜索结果。`,
+                    image: query[0].toUpperCase()
+                },
+                results: [
+                    {
+                        icon: 'G',
+                        iconColor: '#4285F4',
+                        name: 'Google 搜索',
+                        url: `https://www.google.com/search?q=${encodeURIComponent(query)}`,
+                        title: `${query} - Google 搜索`,
+                        desc: `查看关于 ${query} 的所有搜索结果。Google 提供最全、最准确的搜索服务，包括网页、图片、视频、新闻等多种类型。`
+                    },
+                    {
+                        icon: 'W',
+                        iconColor: '#000',
+                        name: '维基百科',
+                        url: `https://zh.wikipedia.org/wiki/${encodeURIComponent(query)}`,
+                        title: `${query} - 维基百科，自由的百科全书`,
+                        desc: `维基百科是一个自由内容、公开编辑的多语言百科全书协作计划。查找关于 ${query} 的详细信息。`
+                    },
+                    {
+                        icon: 'Z',
+                        iconColor: '#0084ff',
+                        name: '知乎',
+                        url: `https://www.zhihu.com/search?type=content&q=${encodeURIComponent(query)}`,
+                        title: `${query} - 知乎`,
+                        desc: `知乎，中文互联网高质量的问答社区和创作者聚集的原创内容平台。查看关于 ${query} 的专业讨论。`
+                    },
+                    {
+                        icon: 'B',
+                        iconColor: '#2932e1',
+                        name: '百度',
+                        url: `https://www.baidu.com/s?wd=${encodeURIComponent(query)}`,
+                        title: `${query} - 百度一下`,
+                        desc: `【不推荐】百度搜索结果，包含大量广告。建议优先使用 Google 搜索以获得更好的体验。`
+                    }
+                ],
+                related: [`${query} 教程`, `${query} 下载`, `${query} 官网`, `${query} 怎么样`, `${query} 推荐`, `${query} 免费`],
+                images: []
+            };
+        }
+
+        function highlightText(text, query) {
+            if (!query) return text;
+            const regex = new RegExp(`(${query})`, 'gi');
+            return text.replace(regex, '<span class="result-highlight">$1</span>');
+        }
+
+        function luckySearch() {
+            const queries = ['github', 'vpn', 'stackoverflow', 'wikipedia', 'youtube', 'google'];
+            const randomQuery = queries[Math.floor(Math.random() * queries.length)];
+            performSearch(randomQuery);
+        }
+
+        function goHome() {
+            document.getElementById('homePage').classList.remove('hidden');
+            document.getElementById('resultsPage').classList.add('hidden');
+            homeSearch.value = '';
+            homeSearch.focus();
+        }
+
+        function clearSearch() {
+            headerSearch.value = '';
+            headerSearch.focus();
+            document.getElementById('clearBtn').style.display = 'none';
+        }
+
+        // 监听输入显示清除按钮
+        headerSearch.addEventListener('input', function() {
+            document.getElementById('clearBtn').style.display = this.value ? 'inline' : 'none';
+        });
+
+        // 添加淡入动画样式
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // 控制台彩蛋
+        console.log('%c🔍 FuckBaidu.VIP', 'font-size: 24px; color: #4285F4; font-weight: bold;');
+        console.log('%c期待 Google 的回归 —— From Baidu Hater 🖕', 'font-size: 16px; color: #EA4335;');
+        console.log('%c提示：试试搜索 "baidu" 有惊喜', 'font-size: 12px; color: #FBBC05;');
+    </script>
+</body>
+</html>
